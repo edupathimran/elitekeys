@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELITE STUDY — Access Key Vault</title>
+  <style>
+    :root {
+      --bg-day: #f3f7f5;
+      --bg-soft: #e6efe9;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --ink-strong: #09110e;
+      --ink-muted: #51615a;
+      --line: rgba(9, 17, 14, 0.11);
+      --line-strong: rgba(9, 17, 14, 0.18);
+      --emerald: #059669;
+      --emerald-bright: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --danger: #dc2626;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink-strong);
+      background-color: var(--bg-day);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(9, 17, 14, 0.06), transparent 46%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(9, 17, 14, 0.022) 0px,
+          rgba(9, 17, 14, 0.022) 1px,
+          transparent 1px,
+          transparent 24px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(9, 17, 14, 0.022) 0px,
+          rgba(9, 17, 14, 0.022) 1px,
+          transparent 1px,
+          transparent 24px
+        );
+      padding: 20px;
+      position: relative;
+    }
+
+    .topbar {
+      max-width: 980px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(9, 17, 14, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25);
+    }
+
+    .top-admin-btn {
+      background: var(--bg-soft);
+      color: var(--ink-strong);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .top-admin-btn:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .center-wrap {
+      min-height: calc(100vh - 108px);
+      display: grid;
+      place-items: center;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 452px;
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 56px rgba(9, 17, 14, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.56rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .sub {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      line-height: 1.48;
+    }
+
+    .avail-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(5, 150, 105, 0.03) 0px,
+          rgba(5, 150, 105, 0.03) 6px,
+          transparent 6px,
+          transparent 12px
+        ),
+        linear-gradient(135deg, rgba(230, 239, 233, 0.9), rgba(255, 255, 255, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .avail-banner span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .avail-banner strong {
+      font-size: 1.34rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-solid);
+      color: var(--ink-strong);
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    .input-wrap { margin-bottom: 14px; }
+
+    button.primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.25);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .msg {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--danger);
+      text-align: center;
+    }
+
+    .lock-card {
+      margin-top: 14px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+      text-align: center;
+    }
+
+    .lock-card p {
+      margin: 0 0 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.45;
+    }
+
+    .countdown-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--ink-strong);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: inline-block;
+    }
+
+    .ad-card {
+      margin-top: 14px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      border-radius: 14px;
+      padding: 15px;
+      display: none;
+      text-align: center;
+    }
+
+    .ad-card p {
+      margin: 0 0 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.45;
+    }
+
+    .ad-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .ad-link-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--surface-solid);
+      border: 1px solid rgba(5, 150, 105, 0.45);
+      color: var(--emerald);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .verify-unlock-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 0;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .key-card {
+      margin-top: 18px;
+      background: var(--surface-solid);
+      border: 1.5px solid rgba(5, 150, 105, 0.35);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      display: none;
+    }
+
+    .key-meta {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .key-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--emerald);
+      background: var(--bg-day);
+      border: 1px dashed rgba(5, 150, 105, 0.45);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      user-select: all;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: var(--bg-soft);
+      color: var(--ink-strong);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    .corner-admin-dots {
+      position: fixed;
+      right: 12px;
+      bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(9, 17, 14, 0.08);
+      background: rgba(255, 255, 255, 0.35);
+      color: rgba(9, 17, 14, 0.24);
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0.36;
+      z-index: 30;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 17, 14, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 28px 70px rgba(9, 17, 14, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-head h2 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+
+    .close-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      color: var(--ink-strong);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-login-grid {
+      display: grid;
+      gap: 12px;
+      max-width: 380px;
+      margin: 12px auto;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--bg-day);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .stat-box strong { font-size: 1.3rem; font-weight: 800; }
+    .stat-box.emerald strong { color: var(--emerald); }
+
+    .ad-config-box {
+      background: var(--bg-day);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ad-config-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ad-config-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .active-link-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+
+    .section-title { font-size: 0.95rem; font-weight: 800; margin: 18px 0 10px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg-day);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: var(--bg-soft); font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+
+    .admin-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--ink-strong);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary-sm {
+      background: var(--emerald);
+      color: #ffffff;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">ES</span>
+      <span>ELITE STUDY</span>
+    </div>
+    <button class="top-admin-btn" type="button" onclick="openAdminModal()">Admin</button>
+  </header>
+
+  <div class="center-wrap">
+    <main class="shell">
+      <div class="pill">ELITE STUDY • Day Theme</div>
+      <h1>Unique Access Key</h1>
+      <p class="sub">Har baar ek unique key milegi. 1 key ke baad 24h lock lagega; 24h baad nayi key ke liye 30 sec Ad dekhna hoga.</p>
+
+      <div class="avail-banner">
+        <span>Available Keys</span>
+        <strong id="availCount">-</strong>
+      </div>
+
+      <form id="keyForm" onsubmit="handleGenerate(event)">
+        <label for="userNameInput">User Name *</label>
+        <div class="input-wrap">
+          <input
+            id="userNameInput"
+            type="text"
+            maxlength="60"
+            placeholder="Apna pura naam likhein (zaroori hai)"
+            required
+            autocomplete="name"
+          />
+        </div>
+        <button id="genBtn" class="primary" type="submit">Generate Unique Key</button>
+      </form>
+
+      <div class="msg" id="msgBox" role="alert"></div>
+
+      <div class="lock-card" id="lockCard">
+        <p id="lockText">24 ghante ka lock active hai! Aap abhi khud unlock nahi kar sakte. 24h baad nayi key ke liye 30 sec Ad dekhna hoga:</p>
+        <div class="countdown-clock" id="lockTimer">24:00:00</div>
+      </div>
+
+      <div class="ad-card" id="adCard">
+        <p id="adText">24 ghante poore ho chuke hain! Nayi key ke liye Ad link open karein aur 30 second timer poora karke verify karein.</p>
+        <div class="ad-actions">
+          <button id="adOpenBtn" class="ad-link-btn" type="button" onclick="startAdProcess()">
+            1. Open Ad Link (30s Timer)
+          </button>
+          <button id="adVerifyBtn" class="verify-unlock-btn" type="button" onclick="verifyAdProcess()">
+            2. Verify 30s Ad & Allow 1 Key
+          </button>
+        </div>
+      </div>
+
+      <section class="key-card" id="keyBox" aria-live="polite">
+        <div class="key-meta">Assigned to: <strong id="assignedUser">-</strong></div>
+        <div class="key-code" id="keyOutput"></div>
+        <button class="copy-btn" type="button" onclick="copyKey()">Copy Key</button>
+      </section>
+    </main>
+  </div>
+
+  <button class="corner-admin-dots" type="button" aria-label="More options" onclick="openAdminModal()">...</button>
+
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Private Admin Panel</h2>
+        <button class="close-btn" type="button" onclick="closeAdminModal()">Close</button>
+      </div>
+
+      <div id="adminLoginView">
+        <form class="admin-login-grid" onsubmit="handleAdminLogin(event)">
+          <div>
+            <label for="adminUser">Admin Username</label>
+            <input id="adminUser" type="text" required autocomplete="off" placeholder="Enter admin username (admin)" />
+          </div>
+          <div>
+            <label for="adminPass">Admin Password</label>
+            <input id="adminPass" type="password" required autocomplete="current-password" placeholder="Enter admin password (admin000)" />
+          </div>
+          <button class="primary" type="submit">Login to Admin</button>
+          <div class="msg" id="adminLoginMsg"></div>
+        </form>
+      </div>
+
+      <div id="adminDashboardView" style="display: none;">
+        <div class="admin-toolbar">
+          <button class="btn-secondary" type="button" onclick="resetAllBrowserLocks()">Reset All Locks</button>
+          <button class="btn-secondary" type="button" onclick="loadAdminDashboard()">Refresh Data</button>
+          <button class="btn-secondary" type="button" onclick="handleAdminLogout()">Logout</button>
+        </div>
+
+        <div class="admin-stats">
+          <div class="stat-box emerald">
+            <span>Available Keys</span>
+            <strong id="adminAvailKeys">-</strong>
+          </div>
+          <div class="stat-box">
+            <span>Used Keys</span>
+            <strong id="adminUsedKeys">-</strong>
+          </div>
+          <div class="stat-box">
+            <span>24h Locked Users</span>
+            <strong id="adminActiveLocks">-</strong>
+          </div>
+        </div>
+
+        <div class="ad-config-box">
+          <label for="adminAdLinkInput">Change Ad Link (Admin Panel)</label>
+          <div class="ad-config-row">
+            <input
+              id="adminAdLinkInput"
+              type="url"
+              placeholder="https://example.com/your-new-ad-link"
+            />
+            <button class="btn-primary-sm" type="button" onclick="saveAdminAdLink()">Update Ad Link</button>
+          </div>
+          <div class="active-link-note" id="activeAdLinkPreview">Current Link: Not set</div>
+          <div class="msg" id="adLinkMsg" style="text-align: left; min-height: 18px;"></div>
+        </div>
+
+        <div class="section-title">Logged-in / Key Users (<span id="loggedUsersCount">0</span>)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>User Name</th>
+                <th>Keys Taken</th>
+                <th>Last Activity</th>
+              </tr>
+            </thead>
+            <tbody id="loggedUsersBody">
+              <tr><td colspan="4">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-title">Recently Used Keys</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Assigned To</th>
+                <th>Used At</th>
+              </tr>
+            </thead>
+            <tbody id="usedKeysBody">
+              <tr><td colspan="3">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lockInterval = null;
+    let adCountdown = null;
+    let remainingLockSec = 0;
+    let waitSeconds = 30;
+    let currentAdLink = "";
+
+    function formatHMS(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const h = String(Math.floor(s / 3600)).padStart(2, "0");
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const sec = String(s % 60).padStart(2, "0");
+      return `${h}:${m}:${sec}`;
+    }
+
+    function renderPublicAvailable(avail) {
+      document.getElementById("availCount").textContent = avail ?? "-";
+    }
+
+    function show24hLock(seconds, customMessage) {
+      if (adCountdown) {
+        clearInterval(adCountdown);
+        adCountdown = null;
+      }
+      document.getElementById("adCard").style.display = "none";
+
+      remainingLockSec = Math.max(0, Number(seconds) || 0);
+      if (remainingLockSec <= 0) {
+        loadStats();
+        return;
+      }
+
+      const lockCard = document.getElementById("lockCard");
+      const lockText = document.getElementById("lockText");
+      const timerEl = document.getElementById("lockTimer");
+      const genBtn = document.getElementById("genBtn");
+
+      if (customMessage) lockText.textContent = customMessage;
+      lockCard.style.display = "block";
+      genBtn.disabled = true;
+      genBtn.textContent = "Locked for 24 Hours";
+      timerEl.textContent = formatHMS(remainingLockSec);
+
+      if (lockInterval) clearInterval(lockInterval);
+      lockInterval = setInterval(() => {
+        remainingLockSec -= 1;
+        if (remainingLockSec <= 0) {
+          clearInterval(lockInterval);
+          lockInterval = null;
+          lockCard.style.display = "none";
+          loadStats();
+        } else {
+          timerEl.textContent = formatHMS(remainingLockSec);
+        }
+      }, 1000);
+    }
+
+    function showAdGate(customMessage) {
+      if (lockInterval) {
+        clearInterval(lockInterval);
+        lockInterval = null;
+      }
+      document.getElementById("lockCard").style.display = "none";
+
+      const adCard = document.getElementById("adCard");
+      const adText = document.getElementById("adText");
+      const verifyBtn = document.getElementById("adVerifyBtn");
+      const genBtn = document.getElementById("genBtn");
+
+      if (customMessage) adText.textContent = customMessage;
+      adCard.style.display = "block";
+      verifyBtn.style.display = "none";
+      genBtn.disabled = true;
+      genBtn.textContent = "Watch 30s Ad First";
+    }
+
+    function showReadyToGenerate() {
+      if (lockInterval) {
+        clearInterval(lockInterval);
+        lockInterval = null;
+      }
+      if (adCountdown) {
+        clearInterval(adCountdown);
+        adCountdown = null;
+      }
+      document.getElementById("lockCard").style.display = "none";
+      document.getElementById("adCard").style.display = "none";
+      const genBtn = document.getElementById("genBtn");
+      genBtn.disabled = false;
+      genBtn.textContent = "Generate Unique Key";
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch("/api/stats", { credentials: "same-origin" });
+        if (!res.ok) return;
+        const data = await res.json();
+        renderPublicAvailable(data.available);
+        if (data.ad_link) currentAdLink = data.ad_link;
+        if (data.wait_seconds) waitSeconds = data.wait_seconds;
+
+        if (data.is_24h_locked && data.remaining_seconds > 0) {
+          show24hLock(data.remaining_seconds);
+        } else if (data.requires_ad) {
+          showAdGate();
+        } else {
+          showReadyToGenerate();
+        }
+      } catch (_) {}
+    }
+
+    async function startAdProcess() {
+      const msgBox = document.getElementById("msgBox");
+      const verifyBtn = document.getElementById("adVerifyBtn");
+      msgBox.textContent = "";
+
+      try {
+        const res = await fetch("/api/start-ad", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" }
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          msgBox.style.color = "#dc2626";
+          msgBox.textContent = data.message || "Ad start nahi ho saka.";
+          return;
+        }
+
+        currentAdLink = data.ad_link;
+        const duration = data.wait_seconds || waitSeconds || 30;
+        window.open(currentAdLink, "_blank", "noopener,noreferrer");
+
+        verifyBtn.style.display = "block";
+        verifyBtn.disabled = true;
+        let left = duration;
+
+        if (adCountdown) clearInterval(adCountdown);
+        verifyBtn.textContent = `Ad Timer Chal Raha Hai (${left}s)...`;
+
+        adCountdown = setInterval(() => {
+          left -= 1;
+          if (left > 0) {
+            verifyBtn.textContent = `Ad Timer Chal Raha Hai (${left}s)...`;
+          } else {
+            clearInterval(adCountdown);
+            adCountdown = null;
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = "2. Verify 30s Ad & Allow 1 Key";
+          }
+        }, 1000);
+
+        msgBox.style.color = "#059669";
+        msgBox.textContent = `Ad open ho gaya hai! ${duration} second timer poora hone ke baad Verify karein.`;
+      } catch (_) {
+        msgBox.style.color = "#dc2626";
+        msgBox.textContent = "Server se connect nahi ho pa raha.";
+      }
+    }
+
+    async function verifyAdProcess() {
+      const msgBox = document.getElementById("msgBox");
+      const verifyBtn = document.getElementById("adVerifyBtn");
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "Verifying...";
+
+      try {
+        const res = await fetch("/api/verify-ad", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" }
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          msgBox.style.color = "#dc2626";
+          msgBox.textContent = data.message || "Ad verify nahi ho saka.";
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = "2. Verify 30s Ad & Allow 1 Key";
+          return;
+        }
+
+        showReadyToGenerate();
+        msgBox.style.color = "#059669";
+        msgBox.textContent = "30s Ad verify ho gaya! Ab apna naam daal kar 1 nayi unique key generate karein.";
+      } catch (_) {
+        msgBox.style.color = "#dc2626";
+        msgBox.textContent = "Server error.";
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = "2. Verify 30s Ad & Allow 1 Key";
+      }
+    }
+
+    async function handleGenerate(event) {
+      event.preventDefault();
+      const btn = document.getElementById("genBtn");
+      const msgBox = document.getElementById("msgBox");
+      const keyBox = document.getElementById("keyBox");
+      const nameInput = document.getElementById("userNameInput");
+      const userName = nameInput.value.trim();
+
+      msgBox.style.color = "#dc2626";
+      msgBox.textContent = "";
+
+      if (!userName) {
+        msgBox.textContent = "Kripya key generate karne ke liye apna naam dalein.";
+        nameInput.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Generating...";
+
+      try {
+        const res = await fetch("/api/generate-key", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_name: userName })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          msgBox.textContent = data.message || "Key generate nahi ho saki.";
+          if (data.locked_24h && data.remaining_seconds > 0) {
+            show24hLock(data.remaining_seconds, data.message);
+          } else if (data.requires_ad) {
+            showAdGate(data.message);
+          } else {
+            btn.disabled = false;
+            btn.textContent = "Generate Unique Key";
+          }
+          return;
+        }
+
+        document.getElementById("assignedUser").textContent = data.assigned_to;
+        document.getElementById("keyOutput").textContent = data.key;
+        keyBox.style.display = "block";
+        msgBox.style.color = "#059669";
+        msgBox.textContent = "Unique key generate ho gayi! Ab 24 ghante ka lock lag gaya hai.";
+
+        if (data.stats) {
+          renderPublicAvailable(data.stats.available);
+        } else {
+          await loadStats();
+        }
+        nameInput.value = "";
+        show24hLock(data.remaining_seconds || 86400);
+      } catch (_) {
+        msgBox.textContent = "Server se connect nahi ho pa raha.";
+        btn.disabled = false;
+        btn.textContent = "Generate Unique Key";
+      }
+    }
+
+    async function copyKey() {
+      const text = document.getElementById("keyOutput").textContent;
+      const msgBox = document.getElementById("msgBox");
+      try {
+        await navigator.clipboard.writeText(text);
+        msgBox.style.color = "#059669";
+        msgBox.textContent = "Key copy ho gayi!";
+        setTimeout(() => { msgBox.textContent = ""; }, 1800);
+      } catch (_) {
+        msgBox.textContent = "Copy nahi ho saka, key select karke copy kar lein.";
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+      document.getElementById("adminModal").setAttribute("aria-hidden", "false");
+      loadAdminDashboard();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+      document.getElementById("adminModal").setAttribute("aria-hidden", "true");
+    }
+
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById("adminUser").value.trim();
+      const password = document.getElementById("adminPass").value;
+      const msgEl = document.getElementById("adminLoginMsg");
+      msgEl.style.color = "#dc2626";
+      msgEl.textContent = "";
+
+      try {
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          msgEl.textContent = data.message || "Login failed.";
+          return;
+        }
+        document.getElementById("adminPass").value = "";
+        await loadAdminDashboard();
+      } catch (_) {
+        msgEl.textContent = "Server error while logging in.";
+      }
+    }
+
+    async function handleAdminLogout() {
+      await fetch("/api/admin/logout", { method: "POST", credentials: "same-origin" });
+      document.getElementById("adminDashboardView").style.display = "none";
+      document.getElementById("adminLoginView").style.display = "block";
+    }
+
+    async function saveAdminAdLink() {
+      const input = document.getElementById("adminAdLinkInput");
+      const msgEl = document.getElementById("adLinkMsg");
+      const previewEl = document.getElementById("activeAdLinkPreview");
+      const adLink = input.value.trim();
+      msgEl.style.color = "#dc2626";
+      msgEl.textContent = "";
+
+      try {
+        const res = await fetch("/api/admin/ad-link", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ad_link: adLink })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          msgEl.textContent = data.message || "Link update nahi ho saka.";
+          return;
+        }
+        const saved = data.ad_link || "";
+        currentAdLink = saved;
+        previewEl.textContent = saved ? `Current Link: ${saved}` : "Current Link: Not set";
+        msgEl.style.color = "#059669";
+        msgEl.textContent = data.message || "Ad link update ho gaya!";
+      } catch (_) {
+        msgEl.textContent = "Server error while updating link.";
+      }
+    }
+
+    async function resetAllBrowserLocks() {
+      if (!confirm("Kya aap saare users ke locks reset karna chahte hain?")) return;
+      try {
+        const res = await fetch("/api/admin/reset-locks", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          alert(data.message);
+          await loadAdminDashboard();
+          await loadStats();
+        }
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadAdminDashboard() {
+      const msgEl = document.getElementById("adminLoginMsg");
+      try {
+        const res = await fetch("/api/admin/dashboard", { credentials: "same-origin" });
+        if (res.status === 401) {
+          document.getElementById("adminDashboardView").style.display = "none";
+          document.getElementById("adminLoginView").style.display = "block";
+          return;
+        }
+        const data = await res.json();
+        if (!data.success) {
+          msgEl.textContent = data.message || "Dashboard load nahi ho saka.";
+          return;
+        }
+
+        document.getElementById("adminLoginView").style.display = "none";
+        document.getElementById("adminDashboardView").style.display = "block";
+
+        document.getElementById("adminAvailKeys").textContent = data.stats.available ?? "-";
+        document.getElementById("adminUsedKeys").textContent = data.stats.used ?? "-";
+        document.getElementById("adminActiveLocks").textContent = data.active_locks ?? 0;
+
+        if (typeof data.ad_link === "string") {
+          currentAdLink = data.ad_link;
+          document.getElementById("adminAdLinkInput").value = data.ad_link;
+          document.getElementById("activeAdLinkPreview").textContent = data.ad_link
+            ? `Current Link: ${data.ad_link}`
+            : "Current Link: Not set";
+        }
+
+        const users = data.logged_users || [];
+        document.getElementById("loggedUsersCount").textContent = users.length;
+        const usersBody = document.getElementById("loggedUsersBody");
+
+        if (users.length === 0) {
+          usersBody.innerHTML = '<tr><td colspan="4">Abhi tak kisi user ne key generate nahi ki hai.</td></tr>';
+        } else {
+          usersBody.innerHTML = users.map((u, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${escapeHtml(u.user_name)}</strong></td>
+              <td>${escapeHtml(u.login_count)}</td>
+              <td>${escapeHtml(u.last_login_at || "")}</td>
+            </tr>
+          `).join("");
+        }
+
+        const keys = data.assigned_keys || [];
+        const keysBody = document.getElementById("usedKeysBody");
+        if (keys.length === 0) {
+          keysBody.innerHTML = '<tr><td colspan="3">Abhi koi key use nahi hui hai.</td></tr>';
+        } else {
+          keysBody.innerHTML = keys.map(k => `
+            <tr>
+              <td><code>${escapeHtml(k.key_code)}</code></td>
+              <td>${escapeHtml(k.assigned_to || "-")}</td>
+              <td>${escapeHtml(k.used_at || "")}</td>
+            </tr>
+          `).join("");
+        }
+      } catch (_) {
+        if (msgEl) msgEl.textContent = "Server se dashboard data nahi aa pa raha.";
+      }
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>
